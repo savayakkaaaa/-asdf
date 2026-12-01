@@ -235,7 +235,10 @@ svg { display: block; }
   border-radius: var(--r-lg); padding: var(--s3); min-height: 136px; overflow: hidden;
 }
 .mb-left { flex: 0 0 44%; display: flex; flex-direction: column; justify-content: center; }
-.mb-logo { font-weight: 700; font-size: 21px; letter-spacing: -0.5px; color: #C21807; }
+.mb-logo {
+  display: inline-flex; align-items: center; padding: 5px 8px;
+  background: var(--magnum); border-radius: var(--r-xs);
+}
 .mb-title { font-weight: 700; font-size: 13px; color: #8E1A62; letter-spacing: 0.3px; margin-top: 2px; }
 .mb-off { font-weight: 700; font-size: 30px; color: #A81466; letter-spacing: -1px; margin-top: 2px; }
 .mb-tiles {
@@ -285,9 +288,8 @@ svg { display: block; }
   border-radius: var(--r-xs); letter-spacing: 0.2px;
 }
 .magnum-m {
-  width: var(--ic-700); height: var(--ic-700); border-radius: var(--r); background: var(--magnum); color: #fff;
+  width: 56px; height: var(--ic-700); border-radius: var(--r); background: var(--magnum);
   display: flex; align-items: center; justify-content: center;
-  font-weight: 700; font-size: 26px; font-family: Georgia, serif; line-height: 1;
 }
 
 /* Быстрые продукты, 2 колонки */
@@ -612,13 +614,11 @@ svg { display: block; }
 .egov-logos { display: flex; align-items: center; gap: var(--s4); }
 .egov-logo {
   width: 92px; height: 92px; border-radius: 50%; border: 1px solid var(--line);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 22px; font-weight: 400; color: var(--blue);
+  display: flex; align-items: center; justify-content: center; color: var(--gov);
 }
-.egov-logo b { font-weight: 700; }
 .egov-plus { font-size: 26px; color: #C7C9CE; }
 .kaspi-mark {
-  width: 92px; height: 92px; border-radius: 50%; background: var(--red); color: #fff;
+  width: 92px; height: 92px;
   display: flex; align-items: center; justify-content: center;
 }
 .egov-foot {

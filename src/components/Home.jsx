@@ -18,7 +18,7 @@ export default function Home({ onNavigate }) {
       {/* Большой баннер Magnum */}
       <div className="magnum-banner" onClick={() => onNavigate('magnum')}>
         <div className="mb-left">
-          <div className="mb-logo">magnum</div>
+          <div className="mb-logo"><Icon name="logo_magnum" size={76} /></div>
           <div className="mb-title">СУПЕР СКИДКИ</div>
           <div className="mb-off">до −48%</div>
         </div>
@@ -38,7 +38,7 @@ export default function Home({ onNavigate }) {
           <button className="grid-tile" key={g.key} onClick={() => onNavigate(g.key)}>
             <span className="gt-icon">
               {g.icon === 'magnum'
-                ? <span className="magnum-m">m</span>
+                ? <span className="magnum-m"><Icon name="logo_magnum" size={48} /></span>
                 : <Icon name={g.icon} size={36} />}
               {g.badge && <span className="gt-badge">{g.badge}</span>}
             </span>

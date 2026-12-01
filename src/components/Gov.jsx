@@ -15,9 +15,9 @@ function EgovSplash() {
       <div className="egov-center">
         <div>
           <div className="egov-logos">
-            <span className="egov-logo">e<b>Gov</b></span>
+            <span className="egov-logo"><Icon name="gov" size={48} /></span>
             <span className="egov-plus">+</span>
-            <span className="kaspi-mark"><Icon name="user" size={30} /></span>
+            <span className="kaspi-mark"><Icon name="kaspi_logo" size={64} /></span>
           </div>
           <div className="spinner" />
           <div className="egov-loadcap">Загружаем документ…</div>
