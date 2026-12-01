@@ -614,8 +614,9 @@ svg { display: block; }
 .egov-logos { display: flex; align-items: center; gap: var(--s4); }
 .egov-logo {
   width: 92px; height: 92px; border-radius: 50%; border: 1px solid var(--line);
-  display: flex; align-items: center; justify-content: center; color: var(--gov);
+  display: flex; align-items: center; justify-content: center;
 }
+.egov-logo img { width: 92px; height: 92px; object-fit: contain; }
 .egov-plus { font-size: 26px; color: #C7C9CE; }
 .kaspi-mark {
   width: 92px; height: 92px;
