@@ -97,8 +97,8 @@ export const govCategories = [
 export const govServices = [
   { id: 'g1', title: 'Стать самозанятым', subtitle: 'Открыть счет и начать принимать оплату в Kaspi.kz', fee: 0, icon: 'selfemp', color: '#F14635', cat: 'popular' },
   { id: 'g2', title: 'Переоформление автомобиля', subtitle: '', fee: 0, icon: 'car', color: '#F14635', cat: 'popular', cats: ['popular', 'auto'] },
+  { id: 'g4', title: 'Прописка', subtitle: 'Временная и постоянная', fee: 0, icon: 'home', color: '#F14635', cat: 'popular', cats: ['popular', 'home'] },
   { id: 'g3', title: 'Проверка прописки', subtitle: '', fee: 0, icon: 'homesearch', color: '#F14635', cat: 'popular', cats: ['popular', 'home'], badge: 'NEW' },
-  { id: 'g4', title: 'Прописка', subtitle: '', fee: 0, icon: 'home', color: '#F14635', cat: 'popular', cats: ['popular', 'home'] },
   { id: 'g5', title: 'Справка о несудимости', subtitle: 'Готовность: 15 минут', fee: 0, icon: 'doccheck', color: '#00AB56', cat: 'certs' },
   { id: 'g6', title: 'Адресная справка', subtitle: 'Готовность: мгновенно', fee: 0, icon: 'doc', color: '#00AB56', cat: 'certs' },
   { id: 'g7', title: 'Замена водительского удостоверения', subtitle: 'Госпошлина', fee: 12604, icon: 'car', color: '#F14635', cat: 'auto' },

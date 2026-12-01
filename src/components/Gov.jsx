@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react'
 import Sheet from './Sheet.jsx'
 import Icon from './Icon.jsx'
 import PdfViewer from './PdfViewer.jsx'
-import DocArt from './DocArt.jsx'
 import {
   fmt, isImageFile, isPdfFile, isPdfData, compressImageFile,
   stashDocBlob, loadDocBlob, makeQR,
@@ -280,7 +279,14 @@ function DocDetail({ doc, onClose, onSave }) {
             </div>
           ))}
           <div className="doc-foot">
-            <button type="button" className="btn-doc secondary" onClick={() => setEditing(true)}>Изменить</button>
+            <button
+              type="button"
+              className="btn-doc secondary doc-edit-hidden"
+              aria-label="Изменить реквизиты"
+              onClick={() => setEditing(true)}
+            >
+              Изменить
+            </button>
             <button type="button" className="btn-blue" onClick={() => {
               const text = REQ_FIELDS.filter(({ k }) => f[k]).map(({ k, label }) => `${label}: ${f[k]}`).join('\n')
               if (navigator.share) navigator.share({ title: doc.title, text }).catch(() => {})
@@ -395,9 +401,23 @@ export default function Gov({ documents, addDocument, updateDocument, onHeaderOv
 
   return (
     <div className="gov-page">
-      <div className="gov-tabs">
-        <button type="button" className={mainTab === 'all' ? 'on' : ''} onClick={() => setMainTab('all')}>Все услуги</button>
-        <button type="button" className={mainTab === 'apps' ? 'on' : ''} onClick={() => setMainTab('apps')}>Мои заявки</button>
+      <div className="gov-header-panel">
+        <div className="gov-tabs">
+          <button type="button" className={mainTab === 'all' ? 'on' : ''} onClick={() => setMainTab('all')}>Все услуги</button>
+          <button type="button" className={mainTab === 'apps' ? 'on' : ''} onClick={() => setMainTab('apps')}>Мои заявки</button>
+        </div>
+
+        {mainTab === 'all' && (
+          <div className="gov-search" role="search">
+            <Icon name="search" size={22} />
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Поиск по Госуслугам"
+              aria-label="Поиск по Госуслугам"
+            />
+          </div>
+        )}
       </div>
 
       {mainTab === 'apps' ? (
@@ -408,57 +428,53 @@ export default function Gov({ documents, addDocument, updateDocument, onHeaderOv
         </div>
       ) : (
         <>
-          <div className="gov-search" role="search">
-            <Icon name="search" size={18} />
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Поиск по Госуслугам"
-              aria-label="Поиск по Госуслугам"
-            />
-          </div>
-
-          <div className="gov-docs-scroll">
-            {carousel.map((d) => (
-              <button type="button" className="gov-doc-card" key={d.id} onClick={() => openDoc(d.id)}>
-                <DocArt icon={d.icon} color={d.color} />
-                <span className="gdc-title">{d.title}</span>
-              </button>
-            ))}
-          </div>
-          <button type="button" className="gov-all-docs" onClick={() => setAllDocs(true)}>
-            <span>Все документы</span>
-            <Icon name="chevron" size={18} />
-          </button>
-
-          <div className="gov-cats">
-            {govCategories.map((c) => (
-              <button type="button" key={c.id} className={'gov-cat' + (cat === c.id ? ' on' : '')} onClick={() => setCat(c.id)}>
-                <span className="gc-ic" style={{ color: c.color }}><Icon name={c.icon} size={26} /></span>
-                <span className="gc-label">{c.label}</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="section-title" style={{ marginTop: 18 }}>
-            {cat === 'popular' ? 'Популярные и новые' : govCategories.find((c) => c.id === cat)?.label}
-          </div>
-          <div className="gov-list">
-            {filtered.length === 0 && <div className="hint mt16">Ничего не найдено</div>}
-            {filtered.map((s) => (
-              <button type="button" className="gov-row" key={s.id} onClick={() => setService(s)}>
-                <span className="gr-ic" style={{ color: s.color }}><Icon name={s.icon} size={24} /></span>
-                <span className="gr-meta">
-                  <span className="gr-title">
-                    {s.title}
-                    {s.badge && <span className="gr-new">{s.badge}</span>}
+          <section className="gov-documents-panel">
+            <div className="gov-docs-scroll">
+              {carousel.map((d) => (
+                <button type="button" className="gov-doc-card" key={d.id} onClick={() => openDoc(d.id)}>
+                  <span className="gdc-icon" style={{ color: d.color, background: `${d.color}1A` }}>
+                    <Icon name={d.icon} size={34} />
                   </span>
-                  {s.subtitle && <span className="gr-sub">{s.subtitle}</span>}
-                </span>
-                <span className="chev"><Icon name="chevron" size={18} /></span>
-              </button>
-            ))}
-          </div>
+                  <span className="gdc-title">{d.title}</span>
+                </button>
+              ))}
+            </div>
+            <button type="button" className="gov-all-docs" onClick={() => setAllDocs(true)}>
+              <span>Все документы</span>
+              <Icon name="chevron" size={20} />
+            </button>
+          </section>
+
+          <section className="gov-services-panel">
+            <div className="gov-cats">
+              {govCategories.map((c) => (
+                <button type="button" key={c.id} className={'gov-cat' + (cat === c.id ? ' on' : '')} onClick={() => setCat(c.id)}>
+                  <span className="gc-ic" style={{ color: c.color }}><Icon name={c.icon} size={30} /></span>
+                  <span className="gc-label">{c.label}</span>
+                </button>
+              ))}
+            </div>
+
+            <div className="section-title gov-services-title">
+              {cat === 'popular' ? 'Популярные услуги' : govCategories.find((c) => c.id === cat)?.label}
+            </div>
+            <div className="gov-list">
+              {filtered.length === 0 && <div className="hint mt16">Ничего не найдено</div>}
+              {filtered.map((s) => (
+                <button type="button" className="gov-row" key={s.id} onClick={() => setService(s)}>
+                  <span className="gr-ic" style={{ color: s.color }}><Icon name={s.icon} size={26} /></span>
+                  <span className="gr-meta">
+                    <span className="gr-title">
+                      {s.title}
+                      {s.badge && <span className="gr-new">{s.badge}</span>}
+                    </span>
+                    {s.subtitle && <span className="gr-sub">{s.subtitle}</span>}
+                  </span>
+                  <span className="chev"><Icon name="chevron" size={20} /></span>
+                </button>
+              ))}
+            </div>
+          </section>
         </>
       )}
 
