@@ -7,6 +7,7 @@ import {
   stashDocBlob, loadDocBlob, makeQR,
 } from '../utils.js'
 import { govServices, govCategories } from '../data.js'
+import egovLogo from '../assets/egov-blue.png'
 
 /* Заставка eGov + Kaspi: показывается при загрузке документа и исчезает сама */
 function EgovSplash() {
@@ -15,7 +16,7 @@ function EgovSplash() {
       <div className="egov-center">
         <div>
           <div className="egov-logos">
-            <span className="egov-logo"><img src="/egov-blue.png" alt="eGov" /></span>
+            <span className="egov-logo"><img src={egovLogo} alt="eGov" /></span>
             <span className="egov-plus">+</span>
             <span className="kaspi-mark"><Icon name="kaspi_logo" size={64} /></span>
           </div>
